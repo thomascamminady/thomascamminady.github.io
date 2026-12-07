@@ -1,3 +1,7 @@
+---
+pdf: true
+---
+
 # CV
 
 - Email: [job@camminady.dev](mailto:job@camminady.dev)

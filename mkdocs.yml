@@ -15,7 +15,7 @@ exclude_docs: |
   getting_married.md
 
 extra:
-  # Text links: top right of the navigation bar, and under the homepage intro.
+  # Text links, top right of the navigation bar.
   nav:
     - name: CV
       url: cv/
@@ -67,16 +67,15 @@ extra:
       hover-color: var(--accent)
       hover-underline: transparent
       transition: 0.25s
-      lift: 8px # how far homepage links float up on hover; 0 to disable
 
     dark:
-      bg: "#1f2427"
-      fg: "#f0f2f3"
-      muted: "#a9adb0"
-      accent: "#ec1a62"
-      heading: "#ffe96e" # h2
-      rule: "#363d42"
-      code-bg: "#272d31"
+      bg: "#191c20"
+      fg: "#e4e6e9"
+      muted: "#98a0a9"
+      accent: "#86a9d6"
+      heading: "#c4d3e6" # h2
+      rule: "#30353b"
+      code-bg: "#22262b"
       hl-comment: "#8b949e"
       hl-keyword: "#ff7b72"
       hl-string: "#a5d6ff"
@@ -84,13 +83,13 @@ extra:
       hl-function: "#d2a8ff"
 
     light:
-      bg: "#f3f3f3"
-      fg: "#333333"
-      muted: "#6c6b6b"
-      accent: "#ba0d37"
-      heading: "#ba0d37"
-      rule: "#dcdcdc"
-      code-bg: "#e8e8e8"
+      bg: "#f8f8f6"
+      fg: "#1f2328"
+      muted: "#5c636b"
+      accent: "#1d4f91"
+      heading: "#23395b"
+      rule: "#dddddb"
+      code-bg: "#efefec"
       hl-comment: "#6e7781"
       hl-keyword: "#cf222e"
       hl-string: "#0a3069"

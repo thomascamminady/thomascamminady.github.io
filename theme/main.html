@@ -83,11 +83,12 @@
         {%- if is_home %}
         <div class="hero">
             {{ page.content }}
-            <nav class="hero-links" aria-label="Pages">
-                {{- nav_links() }}
-            </nav>
         </div>
         {%- else %}
+        {%- if page and page.meta.pdf %}
+        {#- Enabled per page with `pdf: true` front matter; style.css has the print layout. #}
+        <button class="pdf-button" type="button" onclick="window.print()">{{ icons.svg("file-arrow-down") }} Save as PDF</button>
+        {%- endif %}
         {% block content %}{{ page.content }}{% endblock %}
         {%- endif %}
     </main>

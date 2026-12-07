@@ -264,6 +264,35 @@ main {
     padding-bottom: 4rem;
 }
 
+/* "Save as PDF" (pages with `pdf: true` front matter), level with the h1.
+   The h1's top margin collapses through main, so top is measured from the h1. */
+main {
+    position: relative;
+}
+
+.pdf-button {
+    position: absolute;
+    top: 0.6rem;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: var(--font-bold);
+    transition: color 0.25s;
+}
+
+.pdf-button:hover,
+.pdf-button:focus-visible {
+    color: var(--accent);
+}
+
+.pdf-button svg {
+    width: 0.9em;
+    height: 0.9em;
+}
+
 /* Homepage: intro centred in the viewport */
 .home main {
     padding-bottom: 0;
@@ -287,30 +316,9 @@ main {
     max-width: 32rem;
     margin: 0 auto;
     font-size: 1.15rem;
-    text-wrap: balance;
-}
-
-.hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 3rem;
-}
-
-.hero-links a {
-    display: inline-block;
-    padding: 1.25rem;
-    font-size: 1.15rem;
-    font-weight: var(--font-bold);
-}
-
-.hero-links a:hover,
-.hero-links a:focus-visible {
-    transform: translateY(calc(-1 * var(--link-lift)));
-}
-
-.hero-links a:active {
-    transform: translateY(calc(-0.5 * var(--link-lift)));
+    text-align: justify;
+    hyphens: auto;
+    text-wrap: pretty;
 }
 
 /* Typography */
@@ -472,6 +480,91 @@ pre > code {
     color: var(--hl-function);
 }
 
+/* Print and "Save as PDF": light colours, name on top, no navigation */
+@page {
+    margin: 16mm 18mm;
+}
+
+@media print {
+    :root,
+    :root[data-theme] {
+        color-scheme: light;
+    }
+
+    html {
+        font-size: 10.5pt;
+    }
+
+    body {
+        background: none;
+    }
+
+    .skip-link,
+    .nav-icons,
+    .nav-links,
+    .nav-mobile,
+    .menu,
+    .pdf-button {
+        display: none !important;
+    }
+
+    .site-nav,
+    .nav-left {
+        position: static;
+        display: block;
+        padding: 0;
+        background: none;
+        text-align: center;
+    }
+
+    .site-nav .brand {
+        color: var(--fg);
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    main {
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+
+    h1 {
+        margin: 0 0 1.5rem;
+        color: var(--muted);
+        font-size: 1.1rem;
+        font-weight: var(--font-bold);
+    }
+
+    h2 {
+        margin-top: 1.75rem;
+    }
+
+    h3 {
+        margin-top: 1.1rem;
+    }
+
+    a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    li,
+    h3 + p,
+    pre {
+        break-inside: avoid;
+    }
+
+    pre {
+        white-space: pre-wrap;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -479,9 +572,6 @@ pre > code {
         transition: none !important;
     }
 
-    .hero-links a:hover,
-    .hero-links a:focus-visible,
-    .hero-links a:active,
     .site-nav a:active,
     .theme-toggle:active {
         transform: none;
