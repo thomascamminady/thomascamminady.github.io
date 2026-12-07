@@ -1,5 +1,7 @@
 # Projects
 
+<div class="columns" markdown>
+
 - [racetrack](https://camminady.dev/racetrack/)
 - [.fit viewer](https://camminady.dev/fit-analyst/)
 - [.parquet viewer](https://camminady.dev/web_parkett/)
@@ -21,3 +23,5 @@
 - [cookiecutter-uvpackage, a Python package template](https://github.com/thomascamminady/cookiecutter-uvpackage)
 - [KI & Bias](https://camminady.dev/scienceforfuture2023/scienceforfuture2023.html#/title-slide)
 - [Aus groß mach klein](https://camminady.dev/gross-mach-klein/)
+
+</div>

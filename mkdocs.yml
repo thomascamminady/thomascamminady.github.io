@@ -2,9 +2,8 @@ site_name: "Thomas Camminady"
 site_url: https://camminady.dev
 site_description: "Thomas Camminady, senior data scientist at Wahoo Fitness."
 
-# Minimal custom theme, see theme/. It renders no navigation: every page in
-# docs/ is still built at its usual URL, the homepage links (below) are the
-# only way in.
+# Minimal custom theme, see theme/. Every page in docs/ is built at its usual
+# URL, but only the pages listed under extra.nav are linked.
 theme:
   name: null
   custom_dir: theme
@@ -16,25 +15,93 @@ exclude_docs: |
   getting_married.md
 
 extra:
-  links:
+  # Text links: top right of the navigation bar, and under the homepage intro.
+  nav:
+    - name: CV
+      url: cv/
+    - name: Projects
+      url: projects/
+
+  # Icon links next to the name. Icons: envelope, github, linkedin
+  # (see theme/partials/icons.html).
+  social:
+    - name: Email
+      icon: envelope
+      url: mailto:scarab73_tutors@icloud.com
     - name: GitHub
       icon: github
       url: https://github.com/thomascamminady
     - name: LinkedIn
       icon: linkedin
       url: https://www.linkedin.com/in/camminady/
-    - name: Email
-      icon: envelope
-      url: mailto:scarab73_tutors@icloud.com
-    - name: CV
-      url: cv/
-    - name: Projects
-      url: projects/
+
+  # Design tokens. theme/partials/tokens.html turns every entry below into a
+  # CSS custom property (font.body -> --font-body, link.color -> --link-color,
+  # light/dark.accent -> --accent); theme/css/style.css only uses those
+  # properties. Values are plain CSS and may refer to each other with var().
+  style:
+    # Theme a first-time visitor sees: auto (follows the OS setting), light or
+    # dark. The toggle in the navigation bar overrides it and is remembered.
+    theme: auto
+
+    font:
+      # Source Sans 3 is bundled (theme/fonts, latin subset). Any other font
+      # must be installed on the reader's machine or loaded via stylesheets.
+      body: '"Source Sans 3", "Source Sans Pro", system-ui, sans-serif'
+      heading: var(--font-body)
+      mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+      size: 14pt
+      line-height: "1.5"
+      bold: "600"
+    # Extra stylesheets that load web fonts, e.g. a Google Fonts URL.
+    stylesheets: []
+
+    layout:
+      width: 800px # content column, at most 95% of the screen
+
+    link:
+      color: var(--fg)
+      underline: var(--accent) # transparent: underline only on hover
+      thickness: 0.14em
+      offset: 0.2em
+      hover-color: var(--accent)
+      hover-underline: transparent
+      transition: 0.25s
+      lift: 8px # how far homepage links float up on hover; 0 to disable
+
+    dark:
+      bg: "#1f2427"
+      fg: "#f0f2f3"
+      muted: "#a9adb0"
+      accent: "#ec1a62"
+      heading: "#ffe96e" # h2
+      rule: "#363d42"
+      code-bg: "#272d31"
+      hl-comment: "#8b949e"
+      hl-keyword: "#ff7b72"
+      hl-string: "#a5d6ff"
+      hl-number: "#79c0ff"
+      hl-function: "#d2a8ff"
+
+    light:
+      bg: "#f3f3f3"
+      fg: "#333333"
+      muted: "#6c6b6b"
+      accent: "#ba0d37"
+      heading: "#ba0d37"
+      rule: "#dcdcdc"
+      code-bg: "#e8e8e8"
+      hl-comment: "#6e7781"
+      hl-keyword: "#cf222e"
+      hl-string: "#0a3069"
+      hl-number: "#0550ae"
+      hl-function: "#8250df"
 
 plugins:
   - glightbox
 
 markdown_extensions:
   - attr_list
+  - md_in_html
   - pymdownx.highlight
   - pymdownx.superfences

@@ -1,0 +1,26 @@
+{#- Renders extra.style from mkdocs.yml as CSS custom properties.
+    font/layout/link entries become --<section>-<key>; light/dark colours
+    become one --<key> each, resolved with light-dark() against the active
+    color-scheme (set from data-theme, see main.html). -#}
+{%- set style = config.extra.style -%}
+<style>
+    :root {
+        color-scheme: light dark;
+        {%- for section in ["font", "layout", "link"] %}
+        {%- for key, value in (style[section] or {}).items() %}
+        --{{ section }}-{{ key }}: {{ value }};
+        {%- endfor %}
+        {%- endfor %}
+        {%- for key, value in style.light.items() %}
+        --{{ key }}: light-dark({{ value }}, {{ style.dark[key] | default(value) }});
+        {%- endfor %}
+    }
+
+    :root[data-theme="light"] {
+        color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+    }
+</style>
