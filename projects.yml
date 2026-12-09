@@ -11,9 +11,9 @@
 
 user: thomascamminady
 
-# Repos highlighted above the full list, in this order. They must also be
-# listed under projects (and stay in the full list).
-featured:
+# Repos shown first, in this order, whichever way the rest is sorted. They
+# must also be listed under projects.
+pinned:
   - LeTourDataSet
   - alltimeathletics
   - kitcolors

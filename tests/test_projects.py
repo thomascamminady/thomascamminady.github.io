@@ -11,7 +11,7 @@ from hooks.projects import (
     Project,
     build_projects,
     fetch_repos,
-    pick_featured,
+    split_pinned,
 )
 
 
@@ -119,25 +119,33 @@ def test_projects_file_is_valid() -> None:
     assert isinstance(data["user"], str)
     all_projects = build_projects(data["projects"], None)
     assert len(all_projects) == len(data["projects"])
-    assert len(pick_featured(data["featured"], all_projects)) == len(data["featured"])
+    pinned, rest = split_pinned(data["pinned"], all_projects)
+    assert len(pinned) == len(data["pinned"])
+    assert len(pinned) + len(rest) == len(all_projects)
 
 
-def test_featured_keep_the_given_order_and_match_case_insensitively() -> None:
+def test_pinned_keep_the_given_order_and_leave_the_rest_sorted() -> None:
     all_projects = build_projects(
-        [{"repo": "a"}, {"repo": "B"}, {"repo": "c"}],
-        {name: repo(name) for name in ("a", "b", "c")},
+        [{"repo": "a"}, {"repo": "B"}, {"repo": "c"}, {"repo": "d"}],
+        {
+            "a": repo("a", pushed_at="2026-04-01T00:00:00Z"),
+            "b": repo("b", pushed_at="2026-03-01T00:00:00Z"),
+            "c": repo("c", pushed_at="2026-02-01T00:00:00Z"),
+            "d": repo("d", pushed_at="2026-01-01T00:00:00Z"),
+        },
     )
 
-    featured = pick_featured(["c", "b"], all_projects)
+    pinned, rest = split_pinned(["c", "b"], all_projects)
 
-    assert [p.repo for p in featured] == ["c", "B"]
+    assert [p.repo for p in pinned] == ["c", "B"]  # names match case-insensitively
+    assert [p.repo for p in rest] == ["a", "d"]
 
 
-def test_featured_repo_must_be_a_project() -> None:
+def test_pinned_repo_must_be_a_project() -> None:
     all_projects = build_projects([{"repo": "a"}], {"a": repo("a")})
 
     with pytest.raises(ValueError, match="missing"):
-        pick_featured(["a", "missing"], all_projects)
+        split_pinned(["a", "missing"], all_projects)
 
 
 def test_fetch_repos_pages_through_results_and_skips_forks(

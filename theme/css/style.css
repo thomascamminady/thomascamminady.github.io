@@ -399,41 +399,7 @@ img {
     height: auto;
 }
 
-/* Projects (theme/projects.html): highlighted cards, then a plain numbered
-   list, Hacker News style */
-.featured {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 1rem;
-    margin: 0 0 1rem;
-    padding: 0;
-    list-style: none;
-}
-
-.featured li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--rule);
-    border-top: 3px solid var(--accent);
-    border-radius: 6px;
-    background: var(--code-bg);
-}
-
-.featured .project-title {
-    font-size: 1.1rem;
-}
-
-.featured .project-description {
-    font-size: 0.95rem;
-}
-
-.featured .project-meta {
-    margin-top: auto; /* stats line up along the bottom of the cards */
-}
-
+/* Projects (theme/projects.html): a plain numbered list, Hacker News style */
 .project-sort {
     margin-bottom: 1.5rem;
     color: var(--muted);

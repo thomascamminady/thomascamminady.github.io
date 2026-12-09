@@ -108,13 +108,16 @@ def build_projects(
     return sorted(projects, key=lambda p: p.updated or "", reverse=True)
 
 
-def pick_featured(names: list[str], projects: list[Project]) -> list[Project]:
-    """The projects of the repos in `names`, in that order."""
+def split_pinned(
+    names: list[str], projects: list[Project]
+) -> tuple[list[Project], list[Project]]:
+    """The projects of the repos in `names` (in that order), and the rest."""
     by_repo = {p.repo.lower(): p for p in projects if p.repo}
     unknown = [name for name in names if name.lower() not in by_repo]
     if unknown:
-        raise ValueError(f"featured repos not under projects: {', '.join(unknown)}")
-    return [by_repo[name.lower()] for name in names]
+        raise ValueError(f"pinned repos not under projects: {', '.join(unknown)}")
+    pinned = [by_repo[name.lower()] for name in names]
+    return pinned, [p for p in projects if p not in pinned]
 
 
 def fetch_repos(user: str) -> dict[str, Repo]:
@@ -170,11 +173,11 @@ def cached_repos(user: str) -> dict[str, Repo] | None:
 
 
 def load_projects() -> tuple[list[Project], list[Project]]:
-    """All projects (newest first) and the featured ones (in projects.yml order)."""
+    """The pinned projects (in projects.yml order), then the rest (newest first)."""
     data = yaml.safe_load(PROJECTS_FILE.read_text())
     try:
         projects = build_projects(data["projects"], cached_repos(data["user"]))
-        return projects, pick_featured(data.get("featured") or [], projects)
+        return split_pinned(data.get("pinned") or [], projects)
     except ValueError as error:
         raise PluginError(f"{PROJECTS_FILE.name}: {error}") from error
 
@@ -185,5 +188,5 @@ def on_page_context(
     if page.meta.get("template") == TEMPLATE:
         # TemplateContext only declares MkDocs' own keys; templates accept any.
         extra = cast(dict[str, Any], context)
-        extra["projects"], extra["featured"] = load_projects()
+        extra["pinned"], extra["projects"] = load_projects()
     return context

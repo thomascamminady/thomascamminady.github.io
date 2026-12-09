@@ -1,36 +1,26 @@
-{#- Projects page (docs/projects.md). From hooks/projects.py: `featured`, the
-    highlights in projects.yml order, and `projects`, all of them most
-    recently updated first; the buttons re-sort that list in the browser. -#}
+{#- Projects page (docs/projects.md). From hooks/projects.py: `pinned`, in
+    projects.yml order, then `projects`, most recently updated first. One
+    list; the buttons re-sort everything below the pinned entries. -#}
 {% extends "main.html" %}
 
 {% block content %}
-{%- macro meta(project) %}
-<div class="project-meta">
-    {%- if project.stars is not none %}<span>{{ project.stars }} star{{ "" if project.stars == 1 else "s" }}</span>{% endif %}
-    {%- if project.updated %}<span>updated <time datetime="{{ project.updated }}" title="{{ project.updated[:10] }}">{{ project.updated[:10] }}</time></span>{% endif %}
-    {%- if project.archived %}<span>archived</span>{% endif %}
-    {%- if project.repo_url %}<span><a href="{{ project.repo_url | e }}">source</a></span>{% endif %}
-</div>
+{%- macro item(project, pinned) %}
+<li data-name="{{ project.title | lower | e }}" data-stars="{{ project.stars or 0 }}" data-updated="{{ project.updated or '' }}"{% if pinned %} data-pinned{% endif %}>
+    <a class="project-title" href="{{ project.url | e }}">{{ project.title | e }}</a>
+    {%- if project.domain %} <span class="project-domain">({{ project.domain | e }})</span>{% endif %}
+    {%- if project.description %}
+    <div class="project-description">{{ project.description | e }}</div>
+    {%- endif %}
+    <div class="project-meta">
+        {%- if project.stars is not none %}<span>{{ project.stars }} star{{ "" if project.stars == 1 else "s" }}</span>{% endif %}
+        {%- if project.updated %}<span>updated <time datetime="{{ project.updated }}" title="{{ project.updated[:10] }}">{{ project.updated[:10] }}</time></span>{% endif %}
+        {%- if project.archived %}<span>archived</span>{% endif %}
+        {%- if project.repo_url %}<span><a href="{{ project.repo_url | e }}">source</a></span>{% endif %}
+    </div>
+</li>
 {%- endmacro %}
 
 {{ page.content }}
-
-{%- if featured %}
-<h2>Highlights</h2>
-<ul class="featured">
-    {%- for project in featured %}
-    <li>
-        <a class="project-title" href="{{ project.url | e }}">{{ project.title | e }}</a>
-        {%- if project.description %}
-        <div class="project-description">{{ project.description | e }}</div>
-        {%- endif %}
-        {{- meta(project) }}
-    </li>
-    {%- endfor %}
-</ul>
-
-<h2>All projects</h2>
-{%- endif %}
 
 <p class="project-sort">
     sort by
@@ -40,28 +30,22 @@
 </p>
 
 <ol class="projects">
-    {%- for project in projects %}
-    <li data-name="{{ project.title | lower | e }}" data-stars="{{ project.stars or 0 }}" data-updated="{{ project.updated or '' }}">
-        <a class="project-title" href="{{ project.url | e }}">{{ project.title | e }}</a>
-        {%- if project.domain %} <span class="project-domain">({{ project.domain | e }})</span>{% endif %}
-        {%- if project.description %}
-        <div class="project-description">{{ project.description | e }}</div>
-        {%- endif %}
-        {{- meta(project) }}
-    </li>
-    {%- endfor %}
+    {%- for project in pinned %}{{ item(project, true) }}{% endfor %}
+    {%- for project in projects %}{{ item(project, false) }}{% endfor %}
 </ol>
 
 <script>
     (function () {
         var list = document.querySelector(".projects");
         var items = Array.prototype.slice.call(list.children);
+        var pinned = items.filter(function (item) { return item.hasAttribute("data-pinned"); });
+        var rest = items.filter(function (item) { return !item.hasAttribute("data-pinned"); });
         var buttons = document.querySelectorAll(".project-sort button");
 
         // "updated 3 months ago"; the exact date stays in the tooltip.
         var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600]];
         var relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-        document.querySelectorAll(".project-meta time").forEach(function (time) {
+        list.querySelectorAll("time").forEach(function (time) {
             var seconds = (new Date(time.dateTime) - Date.now()) / 1000;
             var unit = units.find(function (u) { return Math.abs(seconds) >= u[1]; }) || ["minute", 60];
             time.textContent = relative.format(Math.round(seconds / unit[1]), unit[0]);
@@ -74,7 +58,7 @@
         };
 
         function sortBy(key) {
-            items.sort(orders[key]).forEach(function (item) { list.appendChild(item); });
+            pinned.concat(rest.sort(orders[key])).forEach(function (item) { list.appendChild(item); });
             buttons.forEach(function (button) {
                 button.setAttribute("aria-pressed", String(button.dataset.sort === key));
             });
