@@ -48,6 +48,7 @@ class Project:
     title: str
     url: str
     description: str
+    repo: str | None = None
     repo_url: str | None = None
     stars: int | None = None
     updated: str | None = None  # ISO 8601 time of the last push
@@ -96,6 +97,7 @@ def build_projects(
                 title=entry.get("title") or name,
                 url=entry.get("url") or repo_url,
                 description=entry.get("description") or repo.get("description") or "",
+                repo=name,
                 repo_url=repo_url,
                 stars=repo.get("stargazers_count"),
                 updated=repo.get("pushed_at"),
@@ -104,6 +106,15 @@ def build_projects(
         )
     # ISO 8601 strings sort chronologically; projects without a date go last.
     return sorted(projects, key=lambda p: p.updated or "", reverse=True)
+
+
+def pick_featured(names: list[str], projects: list[Project]) -> list[Project]:
+    """The projects of the repos in `names`, in that order."""
+    by_repo = {p.repo.lower(): p for p in projects if p.repo}
+    unknown = [name for name in names if name.lower() not in by_repo]
+    if unknown:
+        raise ValueError(f"featured repos not under projects: {', '.join(unknown)}")
+    return [by_repo[name.lower()] for name in names]
 
 
 def fetch_repos(user: str) -> dict[str, Repo]:
@@ -158,10 +169,12 @@ def cached_repos(user: str) -> dict[str, Repo] | None:
     return repos
 
 
-def load_projects() -> list[Project]:
+def load_projects() -> tuple[list[Project], list[Project]]:
+    """All projects (newest first) and the featured ones (in projects.yml order)."""
     data = yaml.safe_load(PROJECTS_FILE.read_text())
     try:
-        return build_projects(data["projects"], cached_repos(data["user"]))
+        projects = build_projects(data["projects"], cached_repos(data["user"]))
+        return projects, pick_featured(data.get("featured") or [], projects)
     except ValueError as error:
         raise PluginError(f"{PROJECTS_FILE.name}: {error}") from error
 
@@ -171,5 +184,6 @@ def on_page_context(
 ) -> TemplateContext:
     if page.meta.get("template") == TEMPLATE:
         # TemplateContext only declares MkDocs' own keys; templates accept any.
-        cast(dict[str, Any], context)["projects"] = load_projects()
+        extra = cast(dict[str, Any], context)
+        extra["projects"], extra["featured"] = load_projects()
     return context

@@ -1,9 +1,36 @@
-{#- Projects list (docs/projects.md). `projects` comes from hooks/projects.py:
-    most recently updated first; the buttons re-sort it in the browser. -#}
+{#- Projects page (docs/projects.md). From hooks/projects.py: `featured`, the
+    highlights in projects.yml order, and `projects`, all of them most
+    recently updated first; the buttons re-sort that list in the browser. -#}
 {% extends "main.html" %}
 
 {% block content %}
+{%- macro meta(project) %}
+<div class="project-meta">
+    {%- if project.stars is not none %}<span>{{ project.stars }} star{{ "" if project.stars == 1 else "s" }}</span>{% endif %}
+    {%- if project.updated %}<span>updated <time datetime="{{ project.updated }}" title="{{ project.updated[:10] }}">{{ project.updated[:10] }}</time></span>{% endif %}
+    {%- if project.archived %}<span>archived</span>{% endif %}
+    {%- if project.repo_url %}<span><a href="{{ project.repo_url | e }}">source</a></span>{% endif %}
+</div>
+{%- endmacro %}
+
 {{ page.content }}
+
+{%- if featured %}
+<h2>Highlights</h2>
+<ul class="featured">
+    {%- for project in featured %}
+    <li>
+        <a class="project-title" href="{{ project.url | e }}">{{ project.title | e }}</a>
+        {%- if project.description %}
+        <div class="project-description">{{ project.description | e }}</div>
+        {%- endif %}
+        {{- meta(project) }}
+    </li>
+    {%- endfor %}
+</ul>
+
+<h2>All projects</h2>
+{%- endif %}
 
 <p class="project-sort">
     sort by
@@ -20,12 +47,7 @@
         {%- if project.description %}
         <div class="project-description">{{ project.description | e }}</div>
         {%- endif %}
-        <div class="project-meta">
-            {%- if project.stars is not none %}<span>{{ project.stars }} star{{ "" if project.stars == 1 else "s" }}</span>{% endif %}
-            {%- if project.updated %}<span>updated <time datetime="{{ project.updated }}" title="{{ project.updated[:10] }}">{{ project.updated[:10] }}</time></span>{% endif %}
-            {%- if project.archived %}<span>archived</span>{% endif %}
-            {%- if project.repo_url %}<span><a href="{{ project.repo_url | e }}">source</a></span>{% endif %}
-        </div>
+        {{- meta(project) }}
     </li>
     {%- endfor %}
 </ol>
@@ -39,7 +61,7 @@
         // "updated 3 months ago"; the exact date stays in the tooltip.
         var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600]];
         var relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-        list.querySelectorAll("time").forEach(function (time) {
+        document.querySelectorAll(".project-meta time").forEach(function (time) {
             var seconds = (new Date(time.dateTime) - Date.now()) / 1000;
             var unit = units.find(function (u) { return Math.abs(seconds) >= u[1]; }) || ["minute", 60];
             time.textContent = relative.format(Math.round(seconds / unit[1]), unit[0]);

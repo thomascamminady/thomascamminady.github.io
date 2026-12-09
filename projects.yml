@@ -11,6 +11,13 @@
 
 user: thomascamminady
 
+# Repos highlighted above the full list, in this order. They must also be
+# listed under projects (and stay in the full list).
+featured:
+  - LeTourDataSet
+  - alltimeathletics
+  - kitcolors
+
 projects:
   - repo: racetrack
     url: https://camminady.dev/racetrack/

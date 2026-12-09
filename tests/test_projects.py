@@ -6,7 +6,13 @@ import pytest
 import yaml
 
 from hooks import projects
-from hooks.projects import PROJECTS_FILE, Project, build_projects, fetch_repos
+from hooks.projects import (
+    PROJECTS_FILE,
+    Project,
+    build_projects,
+    fetch_repos,
+    pick_featured,
+)
 
 
 def repo(name: str, **fields: Any) -> dict[str, Any]:
@@ -29,6 +35,7 @@ def test_github_data_fills_in_what_the_entry_leaves_out() -> None:
         title="tool",
         url="https://github.com/someone/tool",
         description="tool from GitHub",
+        repo="tool",
         repo_url="https://github.com/someone/tool",
         stars=7,
         updated="2025-01-01T00:00:00Z",
@@ -110,7 +117,27 @@ def test_projects_file_is_valid() -> None:
     data = yaml.safe_load(PROJECTS_FILE.read_text())
 
     assert isinstance(data["user"], str)
-    assert len(build_projects(data["projects"], None)) == len(data["projects"])
+    all_projects = build_projects(data["projects"], None)
+    assert len(all_projects) == len(data["projects"])
+    assert len(pick_featured(data["featured"], all_projects)) == len(data["featured"])
+
+
+def test_featured_keep_the_given_order_and_match_case_insensitively() -> None:
+    all_projects = build_projects(
+        [{"repo": "a"}, {"repo": "B"}, {"repo": "c"}],
+        {name: repo(name) for name in ("a", "b", "c")},
+    )
+
+    featured = pick_featured(["c", "b"], all_projects)
+
+    assert [p.repo for p in featured] == ["c", "B"]
+
+
+def test_featured_repo_must_be_a_project() -> None:
+    all_projects = build_projects([{"repo": "a"}], {"a": repo("a")})
+
+    with pytest.raises(ValueError, match="missing"):
+        pick_featured(["a", "missing"], all_projects)
 
 
 def test_fetch_repos_pages_through_results_and_skips_forks(
