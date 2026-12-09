@@ -1,5 +1,5 @@
 ---
-pdf: true
+pdf: Thomas_Camminady_CV.pdf
 ---
 
 # CV

@@ -280,6 +280,7 @@ main {
     color: var(--muted);
     font-size: 0.9rem;
     font-weight: var(--font-bold);
+    text-decoration: none;
     transition: color 0.25s;
 }
 
@@ -398,16 +399,70 @@ img {
     height: auto;
 }
 
-/* Lists laid out in columns: wrap them in <div class="columns" markdown> */
-.columns ul {
-    columns: 2 18rem;
-    column-gap: 3rem;
+/* Projects (theme/projects.html): a plain numbered list, Hacker News style */
+.project-sort {
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
-.columns li {
-    margin: 0;
-    padding: 0.15rem 0;
-    break-inside: avoid;
+.project-sort button {
+    color: var(--muted);
+    transition: color 0.25s;
+}
+
+.project-sort button:hover,
+.project-sort button:focus-visible {
+    color: var(--accent);
+}
+
+.project-sort button[aria-pressed="true"] {
+    color: var(--fg);
+    font-weight: var(--font-bold);
+}
+
+.projects {
+    padding-left: 2rem;
+}
+
+.projects li {
+    margin: 0 0 1rem;
+    padding-left: 0.3rem;
+}
+
+.projects li::marker {
+    font-size: 0.9rem;
+}
+
+.projects .project-title {
+    font-weight: var(--font-bold);
+    text-decoration: none;
+}
+
+.project-domain,
+.project-meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.project-description {
+    line-height: 1.4;
+}
+
+.project-meta > * + *::before {
+    content: "·";
+    margin: 0 0.4em;
+}
+
+.project-meta a {
+    color: inherit;
+    text-decoration-color: transparent;
+}
+
+.project-meta a:hover,
+.project-meta a:focus-visible {
+    color: var(--accent);
+    text-decoration-color: currentColor;
 }
 
 /* Code */

@@ -14,3 +14,6 @@ site/
 
 # Private notes, never published
 getting_married.md
+
+# GitHub API responses cached by hooks/projects.py
+.cache/

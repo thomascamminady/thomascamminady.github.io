@@ -1,0 +1,69 @@
+{#- Projects list (docs/projects.md). `projects` comes from hooks/projects.py:
+    most recently updated first; the buttons re-sort it in the browser. -#}
+{% extends "main.html" %}
+
+{% block content %}
+{{ page.content }}
+
+<p class="project-sort">
+    sort by
+    <button type="button" data-sort="updated" aria-pressed="true">updated</button> ·
+    <button type="button" data-sort="stars" aria-pressed="false">stars</button> ·
+    <button type="button" data-sort="name" aria-pressed="false">name</button>
+</p>
+
+<ol class="projects">
+    {%- for project in projects %}
+    <li data-name="{{ project.title | lower | e }}" data-stars="{{ project.stars or 0 }}" data-updated="{{ project.updated or '' }}">
+        <a class="project-title" href="{{ project.url | e }}">{{ project.title | e }}</a>
+        {%- if project.domain %} <span class="project-domain">({{ project.domain | e }})</span>{% endif %}
+        {%- if project.description %}
+        <div class="project-description">{{ project.description | e }}</div>
+        {%- endif %}
+        <div class="project-meta">
+            {%- if project.stars is not none %}<span>{{ project.stars }} star{{ "" if project.stars == 1 else "s" }}</span>{% endif %}
+            {%- if project.updated %}<span>updated <time datetime="{{ project.updated }}" title="{{ project.updated[:10] }}">{{ project.updated[:10] }}</time></span>{% endif %}
+            {%- if project.archived %}<span>archived</span>{% endif %}
+            {%- if project.repo_url %}<span><a href="{{ project.repo_url | e }}">source</a></span>{% endif %}
+        </div>
+    </li>
+    {%- endfor %}
+</ol>
+
+<script>
+    (function () {
+        var list = document.querySelector(".projects");
+        var items = Array.prototype.slice.call(list.children);
+        var buttons = document.querySelectorAll(".project-sort button");
+
+        // "updated 3 months ago"; the exact date stays in the tooltip.
+        var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600]];
+        var relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+        list.querySelectorAll("time").forEach(function (time) {
+            var seconds = (new Date(time.dateTime) - Date.now()) / 1000;
+            var unit = units.find(function (u) { return Math.abs(seconds) >= u[1]; }) || ["minute", 60];
+            time.textContent = relative.format(Math.round(seconds / unit[1]), unit[0]);
+        });
+
+        var orders = {
+            updated: function (a, b) { return b.dataset.updated.localeCompare(a.dataset.updated); },
+            stars: function (a, b) { return b.dataset.stars - a.dataset.stars || orders.updated(a, b); },
+            name: function (a, b) { return a.dataset.name.localeCompare(b.dataset.name); },
+        };
+
+        function sortBy(key) {
+            items.sort(orders[key]).forEach(function (item) { list.appendChild(item); });
+            buttons.forEach(function (button) {
+                button.setAttribute("aria-pressed", String(button.dataset.sort === key));
+            });
+            history.replaceState(null, "", key === "updated" ? location.pathname : "?sort=" + key);
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener("click", function () { sortBy(button.dataset.sort); });
+        });
+        var requested = new URLSearchParams(location.search).get("sort");
+        if (orders.hasOwnProperty(requested)) sortBy(requested);
+    })();
+</script>
+{% endblock %}

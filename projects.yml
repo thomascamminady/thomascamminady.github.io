@@ -1,0 +1,92 @@
+# The projects page (docs/projects.md), rendered by theme/projects.html.
+#
+# Each entry names a public repo of `user`. At build time hooks/projects.py
+# pulls its description, star count and last push from the GitHub API.
+# Optional per entry:
+#   title        shown name (default: the repo name)
+#   url          where the title links, e.g. the live site (default: the repo)
+#   description  one sentence (default: the repo's GitHub description)
+# An entry without `repo` needs title, url and description and has no stats.
+# Order does not matter: the page sorts by last update, stars or name.
+
+user: thomascamminady
+
+projects:
+  - repo: racetrack
+    url: https://camminady.dev/racetrack/
+    description: Draw your own track and play the classic pen-and-paper game Racetrack with any number of players.
+
+  - repo: fit-analyst
+    title: .fit viewer
+    url: https://camminady.dev/fit-analyst/
+    description: View .fit activity files in the browser.
+
+  - repo: web_parkett
+    title: .parquet viewer
+    url: https://camminady.dev/web_parkett/
+
+  - repo: birthdecade
+    title: Birth decade explorer
+    url: https://camminady.dev/birthdecade/
+    description: Which birth decades dominate a country's population? UN World Population Prospects for 237 countries, 1950 to 2100.
+
+  - title: I like colors
+    url: https://camminady.dev/colors/
+    description: Colour palettes from ColorBrewer, cmocean, CARTOColors and others.
+
+  - repo: dicopal
+    url: https://camminady.dev/dicopal/
+    description: A collection of colour palettes, an homage to dicopal.js.
+
+  - repo: APDOCC
+
+  - repo: kitcolors
+
+  - repo: vega-theme-tester
+    title: Vega theme studio
+    url: https://camminady.dev/vega-theme-tester/
+    description: Design Vega-Lite and Altair themes live and export them as JSON or Python.
+
+  - repo: clock
+    title: Vega clock
+    url: https://camminady.dev/clock/
+    description: A Braun-inspired watch face drawn with Vega.
+
+  - repo: wheel
+    title: Wheel of names
+    url: https://camminady.dev/wheel/
+    description: Spin a wheel to pick a random name, for example who presents next.
+
+  - repo: kannadacoach
+    title: Learn Kannada
+    url: https://camminady.dev/kannadacoach/
+
+  - repo: qrcontact
+    title: vCard QR code generator
+    url: https://camminady.dev/qrcontact/
+
+  - repo: traffic-balve-vis
+    title: Traffic analysis
+    url: https://staustau.de
+    description: Traffic monitor for Balve, Germany (in German).
+
+  - repo: LeTourDataSet
+    title: Le Tour de France
+
+  - repo: alltimeathletics
+    title: Alltime Athletics
+
+  - repo: fit-viewer
+
+  - repo: fit2parquets
+
+  - repo: cookiecutter-uvpackage
+
+  - repo: scienceforfuture2023
+    title: KI & Bias
+    url: https://camminady.dev/scienceforfuture2023/scienceforfuture2023.html#/title-slide
+    description: Slides of a talk on AI and bias at Science for Future 2023.
+
+  - repo: gross-mach-klein
+    title: Aus groß mach klein
+    url: https://camminady.dev/gross-mach-klein/

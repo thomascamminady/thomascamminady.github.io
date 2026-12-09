@@ -99,8 +99,11 @@ extra:
 plugins:
   - glightbox
 
+hooks:
+  - hooks/pdf.py # `pdf: <name>.pdf` front matter: print the page to that file
+  - hooks/projects.py # projects.yml + GitHub stats for theme/projects.html
+
 markdown_extensions:
   - attr_list
-  - md_in_html
   - pymdownx.highlight
   - pymdownx.superfences

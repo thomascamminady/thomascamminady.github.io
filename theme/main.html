@@ -86,8 +86,8 @@
         </div>
         {%- else %}
         {%- if page and page.meta.pdf %}
-        {#- Enabled per page with `pdf: true` front matter; style.css has the print layout. #}
-        <button class="pdf-button" type="button" onclick="window.print()">{{ icons.svg("file-arrow-down") }} Save as PDF</button>
+        {#- `pdf: <name>.pdf` front matter; hooks/pdf.py prints the page (via the print styles) to that file. #}
+        <a class="pdf-button" href="{{ page.meta.pdf | e }}" download>{{ icons.svg("file-arrow-down") }} Download PDF</a>
         {%- endif %}
         {% block content %}{{ page.content }}{% endblock %}
         {%- endif %}

@@ -4,6 +4,10 @@ on:
     push:
         branches:
             - main
+    # Weekly rebuild, so GitHub stars and dates on the projects page stay fresh.
+    schedule:
+        - cron: "0 5 * * 1"
+    workflow_dispatch:
 
 permissions:
     contents: write
@@ -28,5 +32,13 @@ jobs:
             - name: Install dependencies
               run: uv sync --all-extras --dev
 
+            - name: Test
+              run: uv run pytest
+
+            # Builds with hooks/: GitHub stats for the projects page (the
+            # token avoids the API rate limit) and the CV PDF (headless
+            # Chrome, preinstalled on GitHub's Ubuntu runners).
             - name: Deploy
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: uv run mkdocs gh-deploy --force
