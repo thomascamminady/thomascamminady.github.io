@@ -15,8 +15,8 @@ user: thomascamminady
 # must also be listed under projects.
 pinned:
   - LeTourDataSet
-  - alltimeathletics
-  - kitcolors
+  - fit-viewer
+  - gcpapi-sync-python
 
 projects:
   - repo: racetrack
@@ -79,11 +79,17 @@ projects:
 
   - repo: LeTourDataSet
     title: Le Tour de France
+    description: Every rider and stage of the Tour de France since 1903, in four CSV files.
 
   - repo: alltimeathletics
     title: Alltime Athletics
 
   - repo: fit-viewer
+    description: Explore routes, sensor data and time series from FIT activity files directly in VS Code.
+
+  - repo: gcpapi-sync-python
+    title: gcpapi-sync
+    description: A typed Python client and command-line tool for the Garmin Connect Personal API, with synchronous and asynchronous clients.
 
   - repo: fit2parquets
 

@@ -1,6 +1,6 @@
 site_name: "Thomas Camminady"
 site_url: https://camminady.dev
-site_description: "Thomas Camminady, senior data scientist at Wahoo Fitness."
+site_description: "Thomas Camminady, applied mathematician and senior data scientist at Wahoo Fitness working on state estimation and sensor fusion."
 
 # Minimal custom theme, see theme/. Every page in docs/ is built at its usual
 # URL, but only the pages listed under extra.nav are linked.
