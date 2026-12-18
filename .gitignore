@@ -17,3 +17,13 @@ getting_married.md
 
 # GitHub API responses cached by hooks/projects.py
 .cache/
+
+# Personal activity data and local history backups, wherever they are placed.
+runalyze-activities*.csv*
+running.json
+running.parquet
+**/data/visualization.png
+*.fit
+*.tcx
+*.gpx
+*.bundle

@@ -16,3 +16,12 @@ repos:
           - mdformat-gfm
           - mdformat-frontmatter
           - mdformat-mkdocs
+
+  - repo: local
+    hooks:
+      - id: check-activity-exports
+        name: Keep activity exports out of the public repository
+        language: system
+        entry: python3 hooks/check_privacy.py
+        pass_filenames: false
+        always_run: true
