@@ -16,7 +16,7 @@ user: thomascamminady
 pinned:
   - LeTourDataSet
   - fit-viewer
-  - gcpapi-sync-python
+  - alltimeathletics
 
 projects:
   - repo: racetrack
@@ -86,12 +86,6 @@ projects:
 
   - repo: fit-viewer
     description: Explore routes, sensor data and time series from FIT activity files directly in VS Code.
-
-  - repo: gcpapi-sync-python
-    title: gcpapi-sync
-    description: A typed Python client and command-line tool for the Garmin Connect Personal API, with synchronous and asynchronous clients.
-
-  - repo: fit2parquets
 
   - repo: cookiecutter-uvpackage
 

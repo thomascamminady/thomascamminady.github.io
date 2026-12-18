@@ -86,8 +86,6 @@ _Oct 2009 – Sep 2013, Aachen, Germany_
 
 - **[LeTourDataSet](https://github.com/thomascamminady/LeTourDataSet)** — Every rider and stage of the Tour de France since 1903 in four CSV files, built with a custom scraper and parser and kept up to date each year.
 
-- **[gcpapi-sync](https://github.com/thomascamminady/gcpapi-sync-python)** — Strictly typed Python client and CLI for the Garmin Connect Personal API, published on PyPI: 109 pydantic models generated from the OpenAPI spec, identical sync and async clients, and a weekly CI job that detects API drift.
-
 - **[fit-viewer](https://github.com/thomascamminady/fit-viewer)** — VS Code extension for .fit activity files: route map, synchronized time-series charts of every recorded field, and raw message tables, with partial recovery of damaged files.
 
 - **[alltime athletics python](https://github.com/thomascamminady/alltime_athletics_python)** — Scraping tool to retrieve data from the Alltime Athletics website in a concise format.
