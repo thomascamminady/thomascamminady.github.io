@@ -1,0 +1,640 @@
+/*
+ * Every colour, font and link setting is a custom property defined from
+ * extra.style in mkdocs.yml (see partials/tokens.html). Change them there.
+ */
+
+/* Bundled font: Source Sans 3, latin subset, variable weight. SIL OFL 1.1,
+   see ../fonts/OFL.txt. */
+@font-face {
+    font-family: "Source Sans 3";
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Source Sans 3";
+    font-style: italic;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--font-size);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4.5rem; /* anchors clear the sticky nav */
+}
+
+body {
+    margin: 0;
+    color: var(--fg);
+    background-color: var(--bg);
+    font-family: var(--font-body);
+    line-height: var(--font-line-height);
+    transition: background-color 0.25s, color 0.25s;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 10;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Links */
+a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline);
+    text-decoration-thickness: var(--link-thickness);
+    text-underline-offset: var(--link-offset);
+    transition:
+        color var(--link-transition),
+        text-decoration-color var(--link-transition),
+        transform 0.3s ease-out;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--link-hover-color);
+    text-decoration-color: var(--link-hover-underline);
+}
+
+/* Navigation bar: name and icons on the left, page links on the right */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: var(--bg);
+    transition: background-color 0.25s;
+}
+
+.nav-left,
+.nav-icons,
+.nav-links,
+.nav-mobile {
+    display: flex;
+    align-items: center;
+}
+
+.nav-left {
+    gap: 2rem;
+}
+
+.nav-icons,
+.nav-links,
+.nav-mobile {
+    gap: 1.5rem;
+}
+
+.site-nav a,
+.menu a {
+    display: inline-flex;
+    font-weight: var(--font-bold);
+    text-decoration: none;
+}
+
+.site-nav a:active {
+    transform: translateY(4px);
+}
+
+.brand {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+}
+
+.site-nav [aria-current="page"],
+.menu [aria-current="page"] {
+    color: var(--accent);
+}
+
+svg {
+    fill: currentColor;
+}
+
+.nav-icons svg,
+.menu-icons svg,
+.theme-toggle svg {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+button {
+    padding: 0;
+    border: none;
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    transition: color 0.25s, transform 0.4s ease-out;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+}
+
+.theme-toggle:active {
+    transform: rotate(180deg);
+}
+
+.nav-mobile {
+    display: none;
+}
+
+/* Burger, morphs into a cross while the menu is open */
+.burger svg {
+    display: block;
+    width: 1.6rem;
+    height: 1.2rem;
+    overflow: visible;
+}
+
+.burger line {
+    stroke: currentColor;
+    stroke-width: 3;
+    transform-origin: 16px 12px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.burger[aria-expanded="true"] .top {
+    transform: translateY(10px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .middle {
+    opacity: 0;
+}
+
+.burger[aria-expanded="true"] .bottom {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+/* Mobile menu, slides in from the left below the nav bar */
+.menu {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6rem 2rem 4rem;
+    background-color: color-mix(in srgb, var(--bg) 98%, transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease-in-out;
+}
+
+.menu.open {
+    transform: none;
+}
+
+.menu[hidden] {
+    display: none;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    font-size: 1.25rem;
+}
+
+.menu-icons {
+    display: flex;
+    gap: 3rem;
+    font-size: 1.25rem;
+}
+
+.menu-open body {
+    overflow: hidden;
+}
+
+@media (max-width: 767px) {
+    .nav-icons,
+    .nav-links {
+        display: none;
+    }
+
+    .nav-mobile {
+        display: flex;
+    }
+}
+
+@media (min-width: 768px) {
+    .menu {
+        display: none;
+    }
+}
+
+/* Content column */
+main {
+    width: var(--layout-width);
+    max-width: 95%;
+    margin: 0 auto;
+    padding-bottom: 4rem;
+}
+
+/* "Save as PDF" (pages with `pdf: true` front matter), level with the h1.
+   The h1's top margin collapses through main, so top is measured from the h1. */
+main {
+    position: relative;
+}
+
+.pdf-button {
+    position: absolute;
+    top: 0.6rem;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: var(--font-bold);
+    text-decoration: none;
+    transition: color 0.25s;
+}
+
+.pdf-button:hover,
+.pdf-button:focus-visible {
+    color: var(--accent);
+}
+
+.pdf-button svg {
+    width: 0.9em;
+    height: 0.9em;
+}
+
+/* Homepage: intro centred in the viewport */
+.home main {
+    padding-bottom: 0;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 4.5rem);
+    padding-bottom: 4.5rem; /* balances the nav bar above */
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0 0 1.5rem;
+    font-size: 2.5rem;
+}
+
+.hero p {
+    max-width: 32rem;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    text-align: justify;
+    hyphens: auto;
+    text-wrap: pretty;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+}
+
+h1 {
+    margin: 2rem 0 2.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+h2 {
+    margin: 2.5rem 0 1rem;
+    color: var(--heading);
+    font-size: 1.5rem;
+    font-weight: var(--font-bold);
+}
+
+h3 {
+    margin: 2rem 0 0.25rem;
+    font-size: 1.15rem;
+    font-weight: var(--font-bold);
+}
+
+h4 {
+    margin: 1.5rem 0 0.5rem;
+}
+
+h3 + p {
+    margin-top: 0.25rem;
+}
+
+/* Muted date/place line directly under an entry, e.g. "_Oct 2017 – Jan 2021_" */
+h3 + p > em:only-child {
+    color: var(--muted);
+}
+
+strong {
+    font-weight: var(--font-bold);
+}
+
+ul,
+ol {
+    padding-left: 1.4rem;
+}
+
+li {
+    margin: 0.3rem 0;
+}
+
+li::marker {
+    color: var(--muted);
+}
+
+hr {
+    margin: 2.5rem 0;
+    border: none;
+    border-top: 1px solid var(--rule);
+}
+
+blockquote {
+    margin: 1.5rem 0;
+    padding: 0.1rem 0 0.1rem 1.25rem;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Projects (theme/projects.html): a plain numbered list, Hacker News style */
+.project-sort {
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.project-sort button {
+    color: var(--muted);
+    transition: color 0.25s;
+}
+
+.project-sort button:hover,
+.project-sort button:focus-visible {
+    color: var(--accent);
+}
+
+.project-sort button[aria-pressed="true"] {
+    color: var(--fg);
+    font-weight: var(--font-bold);
+}
+
+.projects {
+    padding-left: 2rem;
+}
+
+.projects li {
+    margin: 0 0 1rem;
+    padding-left: 0.3rem;
+}
+
+.projects li::marker {
+    font-size: 0.9rem;
+}
+
+.project-title {
+    font-weight: var(--font-bold);
+    text-decoration: none;
+}
+
+.project-domain,
+.project-meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.project-description {
+    line-height: 1.4;
+}
+
+/* Wraps between items, never inside "4 months ago" */
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.project-meta > :not(:last-child)::after {
+    content: "·";
+    margin: 0 0.4em;
+}
+
+.project-meta a {
+    color: inherit;
+    text-decoration-color: transparent;
+}
+
+.project-meta a:hover,
+.project-meta a:focus-visible {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+/* Code */
+code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+}
+
+:not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--code-bg);
+}
+
+pre {
+    overflow-x: auto;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--code-bg);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+pre > code {
+    font-size: inherit;
+}
+
+.highlight .c,
+.highlight .c1,
+.highlight .ch,
+.highlight .cm,
+.highlight .cs {
+    color: var(--hl-comment);
+    font-style: italic;
+}
+
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kr,
+.highlight .kt,
+.highlight .ow {
+    color: var(--hl-keyword);
+}
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sa,
+.highlight .sd,
+.highlight .se,
+.highlight .si {
+    color: var(--hl-string);
+}
+
+.highlight .m,
+.highlight .mf,
+.highlight .mi,
+.highlight .nb,
+.highlight .bp {
+    color: var(--hl-number);
+}
+
+.highlight .nc,
+.highlight .nd,
+.highlight .nf,
+.highlight .fm {
+    color: var(--hl-function);
+}
+
+/* Print and "Save as PDF": light colours, name on top, no navigation */
+@page {
+    margin: 16mm 18mm;
+}
+
+@media print {
+    :root,
+    :root[data-theme] {
+        color-scheme: light;
+    }
+
+    html {
+        font-size: 10.5pt;
+    }
+
+    body {
+        background: none;
+    }
+
+    .skip-link,
+    .nav-icons,
+    .nav-links,
+    .nav-mobile,
+    .menu,
+    .pdf-button {
+        display: none !important;
+    }
+
+    .site-nav,
+    .nav-left {
+        position: static;
+        display: block;
+        padding: 0;
+        background: none;
+        text-align: center;
+    }
+
+    .site-nav .brand {
+        color: var(--fg);
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    main {
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+
+    h1 {
+        margin: 0 0 1.5rem;
+        color: var(--muted);
+        font-size: 1.1rem;
+        font-weight: var(--font-bold);
+    }
+
+    h2 {
+        margin-top: 1.75rem;
+    }
+
+    h3 {
+        margin-top: 1.1rem;
+    }
+
+    a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    li,
+    h3 + p,
+    pre {
+        break-inside: avoid;
+    }
+
+    pre {
+        white-space: pre-wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+    .site-nav a:active,
+    .theme-toggle:active {
+        transform: none;
+    }
+}
